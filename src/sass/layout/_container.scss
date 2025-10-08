@@ -1,0 +1,110 @@
+// Container layout
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+
+  @include mobile-only {
+    padding: 0 $spacing-sm;
+  }
+
+  @include tablet-up {
+    padding: 0 $spacing-lg;
+  }
+
+  @include desktop-up {
+    padding: 0 $spacing-xl;
+  }
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 $spacing-md;
+
+  @include mobile-only {
+    padding: 0 $spacing-sm;
+  }
+}
+
+// Grid system
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 (-$spacing-md);
+
+  @include mobile-only {
+    margin: 0 (-$spacing-sm);
+  }
+}
+
+.col {
+  flex: 1 1 0%;
+  padding: 0 $spacing-md;
+
+  @include mobile-only {
+    padding: 0 $spacing-sm;
+  }
+}
+
+.col-auto {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0 $spacing-md;
+
+  @include mobile-only {
+    padding: 0 $spacing-sm;
+  }
+}
+
+// Column sizes
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    flex: 0 0 percentage($i / 12);
+    max-width: percentage($i / 12);
+    padding: 0 $spacing-md;
+
+    @include mobile-only {
+      padding: 0 $spacing-sm;
+    }
+  }
+}
+
+// Responsive columns
+@include tablet-up {
+  @for $i from 1 through 12 {
+    .col-sm-#{$i} {
+      flex: 0 0 percentage($i / 12);
+      max-width: percentage($i / 12);
+    }
+  }
+}
+
+@include desktop-up {
+  @for $i from 1 through 12 {
+    .col-md-#{$i} {
+      flex: 0 0 percentage($i / 12);
+      max-width: percentage($i / 12);
+    }
+  }
+}
+
+@include large-desktop-up {
+  @for $i from 1 through 12 {
+    .col-lg-#{$i} {
+      flex: 0 0 percentage($i / 12);
+      max-width: percentage($i / 12);
+    }
+  }
+}
+
+// Full width on mobile
+@include mobile-only {
+  .col,
+  [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+

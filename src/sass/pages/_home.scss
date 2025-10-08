@@ -1,0 +1,87 @@
+// Home page styles
+
+.page {
+  min-height: 100vh;
+  background-color: #FFFFFF;
+}
+
+
+.page__main {
+  padding: $spacing-xl 0;
+
+  @include mobile-only {
+    padding: $spacing-lg 0;
+  }
+}
+
+.page__container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.page__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  @include desktop-up {
+    grid-template-columns: minmax(0, 950px) minmax(0, 460px);
+    justify-content: center;
+  }
+
+  @include mobile-only {
+    gap: $spacing-lg;
+  }
+}
+
+.page__content {
+  min-width: 0; // Prevent grid overflow
+  padding: 0 16px;
+}
+
+.page__sidebar {
+  min-width: 0; // Prevent grid overflow
+  padding: 0 16px;
+}
+
+// Loading state
+.page--loading {
+  .page__main {
+    @include flex-center;
+    min-height: 400px;
+  }
+}
+
+.page__loading {
+  text-align: center;
+  color: $color-text-muted;
+}
+
+.page__loading-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto $spacing-md;
+  border: 4px solid $color-border-light;
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  animation: page-spin 1s linear infinite;
+}
+
+@keyframes page-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.page__loading-text {
+  font-size: $font-size-base;
+  color: $color-text-muted;
+}
+

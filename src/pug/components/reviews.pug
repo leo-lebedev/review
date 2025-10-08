@@ -1,0 +1,92 @@
+.reviews
+    .reviews__header
+        h2.reviews__title Отзывы (2)
+
+    .reviews__list
+        .reviews__item
+            .review
+                .review__header
+                    .review__date 01.01.2023
+                    .review__rating
+                        //- Star rating component
+                        .star-rating.star-rating--display
+                            input.star-rating__input(type='radio', id='star5-1', name='rating-1', value='5')
+                            label.star-rating__label(for='star5-1')
+                                svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                    path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                            input.star-rating__input(type='radio', id='star4-1', name='rating-1', value='4', checked)
+                            label.star-rating__label(for='star4-1')
+                                svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                    path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                            input.star-rating__input(type='radio', id='star3-1', name='rating-1', value='3')
+                            label.star-rating__label(for='star3-1')
+                                svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                    path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                            input.star-rating__input(type='radio', id='star2-1', name='rating-1', value='2')
+                            label.star-rating__label(for='star2-1')
+                                svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                    path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                            input.star-rating__input(type='radio', id='star1-1', name='rating-1', value='1')
+                            label.star-rating__label(for='star1-1')
+                                svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                    path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                    .review__author Иван Иванов
+
+    .review__content
+        p.review__text Отличный товар! Очень доволен покупкой. Качество на высоте, доставили быстро.
+        .review__images
+            img.review__image(src='images/review-1.png', alt='Product image')
+            img.review__image(src='images/review-2.png', alt='Product image')
+
+    //- Ответ магазина
+    .shop-response-wrapper
+        .shop-response-arrow
+            img(src='images/arrow.svg', alt='Arrow')
+        .shop-response
+            .shop-response__date 09.09.2023
+            .shop-response__title Ответ магазина:
+            .shop-response__text
+                p Здравствуйте! Спасибо за Ваш отзыв! Мы очень рады, что Вы остались довольны сервисом и качеством товаров, представленных в нашем интернет-магазине! Надеемся увидеть Вас в числе наших постоянных клиентов!
+            .shop-response__signature С уважением, клиентский сервис интернет-магазина
+
+    .reviews__item
+        .review
+            .review__header
+                .review__date 05.02.2023
+                .review__rating
+                    .star-rating.star-rating--display
+                        input.star-rating__input(type='radio', id='star5-2', name='rating-2', value='5')
+                        label.star-rating__label(for='star5-2')
+                            svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                        input.star-rating__input(type='radio', id='star4-2', name='rating-2', value='4', checked)
+                        label.star-rating__label(for='star4-2')
+                            svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                        input.star-rating__input(type='radio', id='star3-2', name='rating-2', value='3')
+                        label.star-rating__label(for='star3-2')
+                            svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                        input.star-rating__input(type='radio', id='star2-2', name='rating-2', value='2')
+                        label.star-rating__label(for='star2-2')
+                            svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                        input.star-rating__input(type='radio', id='star1-2', name='rating-2', value='1')
+                        label.star-rating__label(for='star1-2')
+                            svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                                path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                .review__author Иванова Елена
+
+            .review__content
+                p.review__text Отличное летнее платье с подкладкой, мне очень понравилось, но мне не подошло. покупала на 52 52ой, мало, на 48 или на 50 будет отлично.
+
+
+                    .shop-response-wrapper
+                        .shop-response-arrow
+                            img(src='images/arrow.svg', alt='Arrow')
+                        .shop-response
+                            .shop-response__date 09.09.2023
+                            .shop-response__title Ответ магазина:
+                            .shop-response__text
+                                p Здравствуйте! Спасибо за Ваш отзыв! Мы очень рады, что Вы остались довольны сервисом и качеством товаров, представленных в нашем интернет-магазине! Надеемся увидеть Вас в числе наших постоянных клиентов!
+                            .shop-response__signature С уважением, клиентский сервис интернет-магазина

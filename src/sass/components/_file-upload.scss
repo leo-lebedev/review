@@ -1,0 +1,206 @@
+// File upload component
+
+.file-upload {
+  position: relative;
+  margin-bottom: $spacing-md;
+}
+
+.file-upload__input {
+  @include visually-hidden;
+}
+
+.file-upload__dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: $spacing-lg;
+  border: 2px dashed $color-border;
+  border-radius: $border-radius-base;
+  background-color: $color-white;
+  cursor: pointer;
+  transition: $transition-base;
+  text-align: center;
+
+  &:hover,
+  &.file-upload__dropzone--active {
+    border-color: $color-primary;
+    background-color: rgba($color-primary, 0.05);
+  }
+
+  &.file-upload__dropzone--error {
+    border-color: $color-danger;
+    background-color: rgba($color-danger, 0.05);
+  }
+}
+
+.file-upload__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: $spacing-md;
+  fill: $color-primary;
+  transition: $transition-base;
+}
+
+.file-upload__dropzone:hover .file-upload__icon,
+.file-upload__dropzone--active .file-upload__icon {
+  fill: darken($color-primary, 10%);
+  transform: scale(1.1);
+}
+
+.file-upload__text {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.file-upload__hint {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.file-upload__preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+}
+
+.file-upload__preview-item {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: $border-radius-base;
+  overflow: hidden;
+  background-color: $color-border-light;
+}
+
+.file-upload__preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.file-upload__preview-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: rgba($color-danger, 0.9);
+  border: none;
+  border-radius: 50%;
+  color: $color-white;
+  font-size: 12px;
+  cursor: pointer;
+  @include flex-center;
+  transition: $transition-fast;
+
+  &:hover {
+    background-color: $color-danger;
+    transform: scale(1.1);
+  }
+}
+
+.file-upload__error {
+  margin-top: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $color-danger;
+  display: none;
+
+  .file-upload--error & {
+    display: block;
+  }
+}
+
+.file-upload__progress {
+  width: 100%;
+  height: 4px;
+  margin-top: $spacing-sm;
+  background-color: $color-border-light;
+  border-radius: 2px;
+  overflow: hidden;
+  display: none;
+
+  .file-upload--uploading & {
+    display: block;
+  }
+}
+
+.file-upload__progress-bar {
+  height: 100%;
+  background-color: $color-primary;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+// File upload with existing files
+.file-upload__existing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.file-upload__existing-item {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: $border-radius-sm;
+  overflow: hidden;
+  background-color: $color-border-light;
+}
+
+.file-upload__existing-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.file-upload__existing-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  background-color: rgba($color-danger, 0.9);
+  border: none;
+  border-radius: 50%;
+  color: $color-white;
+  font-size: 10px;
+  cursor: pointer;
+  @include flex-center;
+  transition: $transition-fast;
+
+  &:hover {
+    background-color: $color-danger;
+    transform: scale(1.1);
+  }
+}
+
+// Add more files button
+.file-upload__add-more {
+  width: 60px;
+  height: 60px;
+  border: 2px dashed $color-border;
+  border-radius: $border-radius-sm;
+  background-color: $color-white;
+  cursor: pointer;
+  @include flex-center;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $color-primary;
+    background-color: rgba($color-primary, 0.05);
+  }
+}
+
+.file-upload__add-more-icon {
+  width: 20px;
+  height: 20px;
+  fill: $color-primary;
+}
+

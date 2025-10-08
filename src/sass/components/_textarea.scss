@@ -1,0 +1,77 @@
+// Textarea component
+
+.textarea {
+  @include input-base;
+  min-height: 120px;
+  resize: vertical;
+  font-family: $font-family-primary;
+}
+
+.textarea--error {
+  @include input-error;
+}
+
+.textarea--success {
+  @include input-success;
+}
+
+.textarea-group {
+  position: relative;
+  margin-bottom: $spacing-md;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.textarea-group__label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.textarea-group__label--required {
+  &::after {
+    content: ' *';
+    color: $color-danger;
+  }
+}
+
+.textarea-group__error {
+  margin-top: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $color-danger;
+  display: none;
+
+  .textarea--error + & {
+    display: block;
+  }
+}
+
+.textarea-group__help {
+  margin-top: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.textarea-group__counter {
+  position: absolute;
+  bottom: $spacing-xs;
+  right: $spacing-sm;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  background-color: $color-white;
+  padding: 2px 4px;
+  border-radius: $border-radius-sm;
+}
+
+.textarea-group__counter--warning {
+  color: $color-warning;
+}
+
+.textarea-group__counter--error {
+  color: $color-danger;
+}
+

@@ -1,0 +1,25 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    meta(name="description", content="Отзывы о товаре - оставьте свой отзыв")
+    title Отзывы о товаре
+    link(rel="stylesheet", href="css/main.css")
+  body
+    .page
+      main.page__main
+        .page__container
+          .page__layout
+            .page__content
+              include components/reviews
+            .page__sidebar
+              include components/review-form
+    
+    script(src="js/validation.js")
+    script(src="js/phone-mask.js")
+    script(src="js/star-rating.js")
+    script(src="js/file-upload.js")
+    script(src="js/review-form.js")
+    script(src="js/main.js")
+

@@ -1,0 +1,69 @@
+.review-form
+    h2.review-form__title Оставить отзыв
+
+    .review-form__error
+    .review-form__success
+        h3.review-form__success-title Спасибо за ваш отзыв!
+        p.review-form__success-text Ваш отзыв будет опубликован сразу после того, как его проверят наши сотрудники.
+
+    form.review-form__fields#reviewForm
+        .review-form__field
+            .input-group
+                label.input-group__label--required(for='userName') Как вас зовут?
+                input.input(type='text', id='userName', name='name', placeholder='Ваше имя')
+                .input-group__error(style='display: none;')
+
+        .review-form__field
+            .input-group
+                label.input-group__label(for='userEmail') E-mail
+                input.input(type='email', id='userEmail', name='email', placeholder='@')
+                .input-group__error(style='display: none;')
+
+        .review-form__field
+            .input-group
+                label.input-group__label(for='userPhone') Контактный телефон
+                input.input.input--phone(type='tel', id='userPhone', name='phone', placeholder='+7')
+                .input-group__error(style='display: none;')
+
+        .review-form__rating
+            label.review-form__rating-label Ваша оценка
+            .star-rating.star-rating--interactive#starRating
+                input.star-rating__input(type='radio', id='form-star5', name='rating', value='5')
+                label.star-rating__label(for='form-star5')
+                    svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                        path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                input.star-rating__input(type='radio', id='form-star4', name='rating', value='4')
+                label.star-rating__label(for='form-star4')
+                    svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                        path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                input.star-rating__input(type='radio', id='form-star3', name='rating', value='3')
+                label.star-rating__label(for='form-star3')
+                    svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                        path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                input.star-rating__input(type='radio', id='form-star2', name='rating', value='2')
+                label.star-rating__label(for='form-star2')
+                    svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                        path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+                input.star-rating__input(type='radio', id='form-star1', name='rating', value='1')
+                label.star-rating__label(for='form-star1')
+                    svg.star-rating__icon(viewBox='0 0 24 24', xmlns='http://www.w3.org/2000/svg')
+                        path(d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z', fill='currentColor')
+
+        .review-form__field
+            .textarea-group
+                label.textarea-group__label--required(for='userComment') Комментарий
+                textarea.textarea(id='userComment', name='comment', placeholder='Введите текст')
+                .textarea-group__error(style='display: none;')
+
+        .review-form__field
+            .file-upload
+                input.file-upload__input(type='file', id='userFiles', name='files', multiple, accept='image/jpeg,image/png,image/jpg')
+                label.file-upload__dropzone(for='userFiles')
+                    .file-upload__icon
+                        img(src='images/file.svg', alt='File')
+                    .file-upload__hint Загрузить фотографии. Максимальный вес 10 мегабайт. Расширение jpeg, png
+                .file-upload__preview
+                .file-upload__error(style='display: none;')
+
+        .review-form__actions
+            button.btn.btn--primary.review-form__submit(type='submit') Отправить отзыв

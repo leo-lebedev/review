@@ -1,0 +1,35 @@
+// Success message component
+
+.success-message {
+  background-color: rgba($color-success, 0.1);
+  border: 1px solid rgba($color-success, 0.2);
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  text-align: center;
+
+  @include mobile-only {
+    padding: $spacing-lg;
+  }
+}
+
+.success-message__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto $spacing-lg;
+  fill: $color-success;
+}
+
+.success-message__title {
+  font-size: $font-size-h2;
+  font-weight: $font-weight-bold;
+  color: $color-success;
+  margin-bottom: $spacing-md;
+}
+
+.success-message__text {
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+  line-height: $line-height-lg;
+  margin-bottom: 0;
+}
+

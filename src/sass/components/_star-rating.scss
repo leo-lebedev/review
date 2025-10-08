@@ -1,0 +1,131 @@
+// Star rating component
+
+.star-rating {
+  display: flex;
+  gap: 4px;
+  margin-bottom: $spacing-md;
+}
+
+.star-rating__input {
+  @include visually-hidden;
+}
+
+.star-rating__label {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  position: relative;
+  transition: $transition-fast;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.star-rating__icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  
+  path {
+    fill: $color-star-inactive;
+    transition: $transition-fast;
+  }
+}
+
+// Interactive star rating
+.star-rating--interactive {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  
+  .star-rating__label {
+    cursor: pointer;
+  }
+
+  .star-rating__input:checked + .star-rating__label .star-rating__icon path,
+  .star-rating__label:hover .star-rating__icon path,
+  .star-rating__label:hover ~ .star-rating__label .star-rating__icon path {
+    fill: $color-star-active;
+  }
+
+  // Reset stars after hovered star
+  .star-rating__label:hover ~ .star-rating__label .star-rating__icon path {
+    fill: $color-star-inactive;
+  }
+
+  // Fill stars up to checked input
+  .star-rating__input:checked ~ .star-rating__label .star-rating__icon path {
+    fill: $color-star-active;
+  }
+
+  // Default state - show 4 stars as active
+  .star-rating__input:checked ~ .star-rating__label .star-rating__icon path {
+    fill: $color-star-active;
+  }
+}
+
+// Display only star rating (non-interactive)
+.star-rating--display {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  
+  .star-rating__label {
+    cursor: default;
+    
+    &:hover {
+      transform: none;
+    }
+  }
+
+  // By default all stars are inactive
+  .star-rating__icon path {
+    fill: $color-star-inactive;
+  }
+
+  // Disable hover effect
+  .star-rating__label:hover .star-rating__icon path {
+    fill: $color-star-inactive;
+  }
+
+  // All stars after checked input (including the checked one's label)
+  .star-rating__input:checked ~ .star-rating__label .star-rating__icon path,
+  .star-rating__input:checked + .star-rating__label .star-rating__icon path {
+    fill: $color-star-active;
+  }
+}
+
+// Different sizes
+.star-rating--small {
+  .star-rating__label {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.star-rating--large {
+  .star-rating__label {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+// Star rating with text
+.star-rating-group {
+  margin-bottom: $spacing-md;
+}
+
+.star-rating-group__label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.star-rating-group__value {
+  margin-left: $spacing-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+

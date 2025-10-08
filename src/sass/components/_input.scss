@@ -1,0 +1,78 @@
+// Input component
+
+.input {
+  @include input-base;
+}
+
+.input--error {
+  @include input-error;
+}
+
+.input--success {
+  @include input-success;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: $spacing-md;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.input-group__label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.input-group__label--required {
+  &::after {
+    content: ' *';
+    color: $color-danger;
+  }
+}
+
+.input-group__error {
+  margin-top: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $color-danger;
+  display: none;
+
+  .input--error + & {
+    display: block;
+  }
+}
+
+.input-group__help {
+  margin-top: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+// Phone input specific styles
+.input--phone {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+// Email input specific styles
+.input--email {
+  text-transform: lowercase;
+}
+
+// File input
+.input--file {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
